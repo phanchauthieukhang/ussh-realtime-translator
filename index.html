@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>USSH Sound Toolkit</title>
+    <meta name="description" content="USSH Sound Toolkit — Bộ công cụ âm thanh AI của trường ĐHKHXH&NV">
+    <link rel="stylesheet" href="css/global.css">
+</head>
+
+<body>
+    <!-- NÚT MENU TỔNG -->
+    <button id="global-menu-btn" class="global-menu-btn">☰</button>
+
+    <!-- MÀN HÌNH TỐI MỜ (OVERLAY) -->
+    <div id="global-overlay" class="global-overlay hidden"></div>
+
+    <!-- GLOBAL SIDEBAR -->
+    <div id="global-sidebar" class="global-sidebar">
+        <div class="global-sidebar-header">
+            <h2 data-i18n="platformName">USSH Sound Toolkit</h2>
+            <button id="close-global-sidebar-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="global-sidebar-content">
+            <a href="pages/translator.html" class="feature-item" style="text-decoration: none;">
+                <span class="feature-icon">🎤</span>
+                <span class="feature-name" data-i18n="featureTranslator">Real-time Translator</span>
+            </a>
+            <a href="pages/bilingual.html" class="feature-item" style="text-decoration: none;">
+                <span class="feature-icon">🗣️</span>
+                <span class="feature-name" data-i18n="featureBilingual">Bilingual Conversation</span>
+            </a>
+            <div class="feature-item disabled">
+                <span class="feature-icon">📝</span>
+                <span class="feature-name" data-i18n="featureSummarizer">Text Summarizer (Coming Soon)</span>
+            </div>
+            <div class="feature-item disabled">
+                <span class="feature-icon">🎙️</span>
+                <span class="feature-name" data-i18n="featureTranscription">Audio Transcription (Coming Soon)</span>
+            </div>
+        </div>
+        <div class="global-sidebar-footer"
+            style="padding: 20px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa;">
+            <!-- GIAO DIỆN CHỌN NGÔN NGỮ -->
+            <div class="lang-toggle-container" style="justify-content: center; margin-bottom: 20px;">
+                <span class="lang-label" id="lang-en">🇺🇸 EN</span>
+                <label class="switch">
+                    <input type="checkbox" id="ui-lang-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="lang-label" id="lang-vi">🇻🇳 VI</span>
+            </div>
+
+            <!-- VÙNG TÀI KHOẢN (AUTH) -->
+            <div id="auth-section" class="auth-section">
+                <div id="user-info" class="user-info hidden">
+                    <img id="user-avatar" src="" alt="Avatar">
+                    <div class="user-details">
+                        <span id="user-name" data-i18n="userNamePlaceholder">Username</span>
+                        <button id="logout-btn" class="btn-text" data-i18n="logoutBtn">Logout</button>
+                    </div>
+                </div>
+                <button id="login-btn" class="btn-primary" data-i18n="loginBtn" style="width: 100%;">Login with
+                    Google</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH — TRANG CHỦ -->
+    <div
+        style="display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; text-align: center; padding: 40px;">
+        <img src="assets/logo-audio-toolkit.png" alt="USSH Logo" style="max-height: 400px; margin-bottom: 15px;">
+        <h1 style="font-size: 32px; color: #333; margin-bottom: 10px;">🔊 USSH AUDIO TOOL KIT 🔊</h1>
+        <p style="font-size: 16px; color: #666; max-width: 500px; line-height: 1.6;">
+            Chào mừng bạn đến với USSH AUDIO TOOLKIT — Bộ công cụ AI phục vụ nghiên cứu âm thanh và ngôn ngữ.
+            Hãy bấm nút <strong>☰</strong> ở góc trái để chọn tính năng bạn muốn sử dụng.
+        </p>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <!-- App Shell Scripts (ES Modules) -->
+    <script type="module">
+        import { initAuth } from './js/core/auth.js';
+        import { initLanguageToggle } from './js/core/i18n.js';
+        import { initGlobalSidebar } from './js/global-sidebar.js';
+
+        initAuth();
+        initLanguageToggle();
+        initGlobalSidebar();
+    </script>
+</body>
+
+</html>

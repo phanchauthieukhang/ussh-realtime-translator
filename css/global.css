@@ -1,0 +1,445 @@
+/* ===================================
+   GLOBAL CSS — USSH Sound Toolkit
+   Dùng chung cho toàn bộ platform
+   =================================== */
+
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    background-color: #f0f2f5;
+    height: 100vh;
+    overflow: hidden;
+}
+
+h2 {
+    text-align: center;
+    color: #1c1e21;
+    margin: 0 0 5px 0;
+    font-size: 20px;
+}
+
+/* Buttons */
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Hidden utility */
+.hidden {
+    display: none !important;
+}
+
+/* --- AUTH SECTION (VÙNG ĐĂNG NHẬP) --- */
+.auth-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 10px;
+    background: #f0f2f5;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.user-info img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+#user-name {
+    font-weight: bold;
+    font-size: 14px;
+    color: #1c1e21;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #d32f2f;
+    font-size: 12px;
+    padding: 0;
+    text-align: left;
+    cursor: pointer;
+    font-weight: normal;
+    margin-top: 2px;
+}
+
+.btn-text:hover {
+    text-decoration: underline;
+}
+
+.btn-primary {
+    background-color: #4285F4;
+    color: white;
+    width: 100%;
+    font-weight: bold;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.btn-primary:hover {
+    background-color: #357ae8;
+}
+
+/* --- CUSTOM MODAL (HỘP THOẠI XÁC NHẬN) --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    opacity: 1;
+    transition: opacity 0.2s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-box {
+    background: #fff;
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 350px;
+    width: 90%;
+    transform: scale(1);
+    transition: transform 0.2s ease;
+}
+
+.modal-overlay.hidden .modal-box {
+    transform: scale(0.9);
+}
+
+.modal-icon {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.modal-title {
+    margin: 0 0 10px 0;
+    font-size: 18px;
+    color: #1c1e21;
+    font-weight: bold;
+}
+
+.modal-text {
+    font-size: 14px;
+    color: #65676b;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.btn-cancel {
+    background-color: #e4e6eb;
+    color: #050505;
+}
+
+.btn-cancel:hover {
+    background-color: #d8dadf;
+}
+
+.btn-danger {
+    background-color: #e41e3f;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #b91c36;
+}
+
+/* --- Giao diện nút gạt ngôn ngữ --- */
+.lang-toggle-container {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 15px;
+    gap: 8px;
+}
+
+.lang-label {
+    font-size: 12px;
+    font-weight: bold;
+    color: #666;
+    transition: color 0.3s;
+}
+
+.lang-label.active {
+    color: #0084ff;
+}
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 44px;
+    height: 24px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+}
+
+input:checked+.slider {
+    background-color: #0084ff;
+}
+
+input:focus+.slider {
+    box-shadow: 0 0 1px #0084ff;
+}
+
+input:checked+.slider:before {
+    transform: translateX(20px);
+}
+
+.slider.round {
+    border-radius: 24px;
+}
+
+.slider.round:before {
+    border-radius: 50%;
+}
+
+/* --- GLOBAL SIDEBAR --- */
+.global-menu-btn {
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1000;
+    background-color: #0084ff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    width: 40px;
+    height: 40px;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.3s;
+}
+
+.global-menu-btn:hover {
+    background-color: #006bce;
+}
+
+.global-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 2000;
+    backdrop-filter: blur(2px);
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.global-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.global-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 320px;
+    height: 100vh;
+    background-color: #ffffff;
+    z-index: 2001;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.15);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+    display: flex;
+    flex-direction: column;
+}
+
+.global-sidebar.open {
+    transform: translateX(0);
+}
+
+.global-sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.global-sidebar-header h2 {
+    margin: 0;
+    font-size: 18px;
+    color: #333;
+    font-weight: 700;
+}
+
+.global-sidebar-header .close-btn {
+    background: none;
+    border: none;
+    font-size: 28px;
+    color: #666;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+
+.global-sidebar-content {
+    padding: 20px;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    background-color: #f8f9fa;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.1s;
+    border: 1px solid transparent;
+}
+
+.feature-item:hover {
+    background-color: #eef5ff;
+}
+
+.feature-item.active {
+    background-color: #e6f2ff;
+    border: 1px solid #0084ff;
+    box-shadow: 0 2px 4px rgba(0, 132, 255, 0.1);
+}
+
+.feature-item.disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    background-color: #f1f1f1;
+}
+
+.feature-item.disabled:hover {
+    background-color: #f1f1f1;
+    transform: none;
+}
+
+.feature-icon {
+    font-size: 24px;
+    margin-right: 15px;
+}
+
+.feature-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* --- OVERLAY BẮT ĐẦU TÍNH NĂNG --- */
+.start-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(5px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 50;
+    flex-direction: column;
+}
+
+.start-overlay.hidden {
+    display: none;
+}
+
+.btn-start-huge {
+    padding: 20px 40px;
+    font-size: 24px;
+    border-radius: 12px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(76, 175, 80, 0.4);
+    transition: 0.3s;
+}
+
+.btn-start-huge:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}

@@ -1,0 +1,339 @@
+/* ===================================
+   TRANSLATOR CSS — Real-time Translator
+   CSS riêng cho trang Translator
+   =================================== */
+
+/* Vỏ bọc toàn bộ ứng dụng */
+.app-container {
+    display: flex;
+    width: 100vw;
+    height: 100vh;
+    transition: 0.3s ease;
+}
+
+/* CHẾ ĐỘ TOÀN MÀN HÌNH */
+.app-container.fullscreen .sidebar {
+    display: none;
+}
+
+/* --- CỘT TRÁI (SIDEBAR) --- */
+.sidebar {
+    width: 300px;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    padding: 10px 15px 10px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
+    z-index: 10;
+}
+
+/* --- VÙNG LOGO / TÊN CÔNG CỤ --- */
+.sidebar-brand {
+    text-align: center;
+    padding-bottom: 5px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #f0f2f5;
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.sidebar-brand img {
+    max-height: 90px;
+    width: auto;
+    margin: 0 auto;
+    display: block;
+}
+
+.sidebar-brand h1 {
+    margin: 5px 0 0 0;
+    font-size: 17px;
+    color: #0084ff;
+    font-weight: 800;
+}
+
+/* --- VÙNG TÊN TÁC GIẢ (DƯỚI CÙNG) --- */
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    font-size: 12px;
+    color: #8d949e;
+    padding-top: 15px;
+}
+
+.sidebar-footer strong {
+    color: #65676b;
+}
+
+/* --- FORM INPUTS --- */
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+label {
+    font-weight: 600;
+    color: #606770;
+    font-size: 13px;
+}
+
+input,
+select {
+    padding: 8px;
+    border: 1px solid #ccd0d5;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #0084ff;
+}
+
+/* --- BUTTONS --- */
+#start-session-btn {
+    background-color: #0084ff;
+    color: white;
+    margin-top: 5px;
+}
+
+#start-session-btn:hover {
+    background-color: #0073e6;
+}
+
+#stop-btn {
+    background-color: #ffe5e5;
+    color: #e41e3f;
+}
+
+#stop-btn:hover {
+    background-color: #ffcccc;
+}
+
+/* --- CỘT PHẢI (CHAT AREA) --- */
+.chat-area {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: #dcdcdc;
+    position: relative;
+}
+
+.chat-header {
+    padding: 15px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    z-index: 5;
+}
+
+#session-info {
+    font-weight: 600;
+    color: #1c1e21;
+    font-size: 16px;
+}
+
+/* Nút phóng to */
+#fullscreen-btn {
+    padding: 8px 12px;
+    background: #f0f2f5;
+    color: #050505;
+    border-radius: 6px;
+    font-size: 13px;
+    border: 1px solid #ccc;
+}
+
+#fullscreen-btn:hover {
+    background: #e4e6eb;
+}
+
+/* Box Chat */
+.chat-box {
+    flex: 1;
+    padding: 20px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.message-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+}
+
+.speaker-name {
+    font-size: 11px;
+    color: #65676b;
+    margin-bottom: 4px;
+    margin-right: 12px;
+}
+
+.bubble {
+    max-width: 75%;
+    padding: 10px 14px;
+    border-radius: 18px;
+    border-bottom-right-radius: 4px;
+    background-color: #0084ff;
+    color: #fff;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.bubble .original {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.6);
+    margin-bottom: 6px;
+    font-style: italic;
+}
+
+.bubble .translated {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 6px;
+    font-style: normal;
+    line-height: 1.4;
+}
+
+.interim-wrapper {
+    align-items: flex-start;
+    opacity: 0.8;
+}
+
+.interim-bubble .original {
+    color: #000000;
+}
+
+.interim-bubble .translated {
+    color: #1a1a1a;
+    border-top-color: rgba(0, 0, 0, 0.1);
+}
+
+.interim-bubble {
+    background-color: #fdfdfd;
+    border-bottom-left-radius: 4px;
+    border-bottom-right-radius: 18px;
+}
+
+.interim-wrapper .speaker-name {
+    margin-left: 12px;
+    margin-right: 0;
+}
+
+.status-bar {
+    padding: 10px;
+    text-align: center;
+    font-size: 12px;
+    color: #65676B;
+    background: #fff;
+    border-top: 1px solid #e5e5e5;
+}
+
+/* --- NÚT CHẾ ĐỘ PHỤ ĐỀ (PIP) --- */
+#pip-btn {
+    background-color: #6f42c1;
+    color: white;
+    margin-top: 5px;
+    width: 100%;
+}
+
+#pip-btn:hover:not(:disabled) {
+    background-color: #59339d;
+}
+
+#pip-btn:disabled {
+    background-color: #a58dc8;
+    cursor: not-allowed;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: #e5e5e5;
+    margin: 5px 0 10px 0;
+}
+
+/* --- SESSION LIST ITEM --- */
+.session-item {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.session-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: bold;
+    font-size: 14px;
+    color: #333;
+}
+
+.session-details {
+    font-size: 12px;
+    color: #666;
+}
+
+.session-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+}
+
+.btn-small {
+    padding: 5px 10px;
+    font-size: 12px;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-download {
+    background-color: #28a745;
+    color: white;
+}
+
+.btn-delete {
+    background-color: #dc3545;
+    color: white;
+}
+
+/* --- ACTION LINKS --- */
+.action-links-row {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.action-link {
+    background: none;
+    border: none;
+    color: #555;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 13px;
+    padding: 0;
+}
+
+.action-link:hover {
+    color: #000;
+}
+
+.action-link:disabled {
+    color: #ccc;
+    cursor: not-allowed;
+    text-decoration: none;
+}

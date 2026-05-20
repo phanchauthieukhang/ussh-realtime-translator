@@ -1,0 +1,15 @@
+{
+  "name": "realtime-translator",
+  "version": "1.0.0",
+  "description": "Realtime Translator Desktop App",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Adim",
+  "license": "ISC",
+  "type": "commonjs"
+}

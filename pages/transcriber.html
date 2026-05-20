@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Transcription — USSH Sound Toolkit</title>
+    <meta name="description" content="Gỡ băng bài giảng thời gian thực với USSH Sound Toolkit">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/transcriber.css">
+</head>
+
+<body>
+    <!-- NÚT MENU TỔNG -->
+    <button id="global-menu-btn" class="global-menu-btn">☰</button>
+
+    <!-- MÀN HÌNH TỐI MỜ (OVERLAY) -->
+    <div id="global-overlay" class="global-overlay hidden"></div>
+
+    <!-- GLOBAL SIDEBAR -->
+    <div id="global-sidebar" class="global-sidebar">
+        <div class="global-sidebar-header">
+            <h2 data-i18n="platformName">USSH Sound Toolkit</h2>
+            <button id="close-global-sidebar-btn" class="close-btn">&times;</button>
+        </div>
+        <div class="global-sidebar-content">
+            <a href="translator.html" class="feature-item" style="text-decoration: none;">
+                <span class="feature-icon">🎤</span>
+                <span class="feature-name" data-i18n="featureTranslator">Real-time Translator</span>
+            </a>
+            <a href="bilingual.html" class="feature-item" style="text-decoration: none;">
+                <span class="feature-icon">🗣️</span>
+                <span class="feature-name" data-i18n="featureBilingual">Bilingual Conversation</span>
+            </a>
+            <div class="feature-item disabled">
+                <span class="feature-icon">📝</span>
+                <span class="feature-name" data-i18n="featureSummarizer">Text Summarizer (Coming Soon)</span>
+            </div>
+            <a href="transcriber.html" class="feature-item" style="text-decoration: none;">
+                <span class="feature-icon">🎙️</span>
+                <span class="feature-name" data-i18n="featureTranscription">Audio Transcription</span>
+            </a>
+        </div>
+        <div class="global-sidebar-footer"
+            style="padding: 20px; border-top: 1px solid #e0e0e0; background-color: #f8f9fa;">
+            <!-- GIAO DIỆN CHỌN NGÔN NGỮ -->
+            <div class="lang-toggle-container" style="justify-content: center; margin-bottom: 20px;">
+                <span class="lang-label" id="lang-en">🇺🇸 EN</span>
+                <label class="switch">
+                    <input type="checkbox" id="ui-lang-toggle">
+                    <span class="slider round"></span>
+                </label>
+                <span class="lang-label" id="lang-vi">🇻🇳 VI</span>
+            </div>
+            <!-- GÓC NGƯỜI DÙNG -->
+            <div id="auth-section">
+                <div id="user-info" style="display: none; flex-direction: column; align-items: center; gap: 10px;">
+                    <img id="user-avatar" src="" alt="Avatar"
+                        style="width: 50px; height: 50px; border-radius: 50%; border: 2px solid #4CAF50;">
+                    <span id="user-name" data-i18n="userNamePlaceholder">Username</span>
+                    <button id="logout-btn" class="btn-text" data-i18n="logoutBtn">Logout</button>
+                </div>
+            </div>
+            <button id="login-btn" class="btn-primary" data-i18n="loginBtn" style="width: 100%;">Login with
+                Google</button>
+        </div>
+    </div>
+
+    <!-- NỘI DUNG CHÍNH — TRANSCRIBER -->
+    <div id="app-container" class="transcriber-container">
+
+        <!-- FEATURE HEADER -->
+        <div class="transcriber-header">
+            <img src="../assets/logo-tool-transcriber.png" alt="Logo">
+            <h2 data-i18n="featureTranscription">Audio Transcription</h2>
+        </div>
+
+        <!-- Start Overlay -->
+        <div id="start-overlay" class="start-overlay">
+            <h1 data-i18n="featureTranscription" style="margin-bottom: 20px; color: #333;">Gỡ băng Âm thanh</h1>
+
+            <div
+                style="font-size: 14px; color: #666; max-width: 500px; text-align: center; margin-top: 20px; margin-bottom: 30px; line-height: 1.6; background: rgba(255,255,255,0.9); padding: 15px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05);">
+                <strong data-i18n="introTitle">Giới thiệu tính năng:</strong><br>
+                <span data-i18n="introTranscriber">Chuyển đổi giọng nói thành văn bản thời gian thực. Thích hợp cho
+                    việc ghi chép bài giảng, cuộc họp hoặc phỏng vấn. Hỗ trợ thu âm liên tục không giới hạn thời
+                    gian.</span>
+            </div>
+
+            <button id="btn-start-huge" class="btn-start-huge" data-i18n="openFeatureBtn">Mở tính năng</button>
+        </div>
+
+        <!-- Settings Bar -->
+        <div class="transcriber-settings">
+            <label data-i18n="transcribeLangLabel">Ngôn ngữ thu âm:</label>
+            <select id="transcribe-lang-select">
+                <option value="vi-VN">Vietnamese (Việt Nam)</option>
+                <option value="en-US">English (US)</option>
+                <option value="fr-FR">Français (Pháp)</option>
+                <option value="de-DE">Deutsch (Đức)</option>
+                <option value="ja-JP">Japanese (Nhật Bản)</option>
+                <option value="ko-KR">Korean (Hàn Quốc)</option>
+                <option value="zh-CN">Chinese (Trung Quốc)</option>
+                <option value="es-ES">Español (Tây Ban Nha)</option>
+                <option value="ru-RU">Russian (Nga)</option>
+                <option value="th-TH">Thailand (Thái Lan)</option>
+            </select>
+        </div>
+
+        <!-- Transcript Display -->
+        <div id="transcript-area" class="transcript-area">
+            <div class="transcript-empty" id="transcript-empty">
+                <span class="empty-icon">🎙️</span>
+                <span data-i18n="transcribeEmptyHint">Nhấn nút ghi âm bên dưới để bắt đầu gỡ băng...</span>
+            </div>
+        </div>
+
+        <!-- Floating Action Bar -->
+        <div class="transcriber-action-bar">
+            <div class="transcriber-status" id="transcriber-status" data-i18n="transcribeReady">Sẵn sàng</div>
+            <div class="transcriber-timer" id="transcriber-timer">00:00</div>
+
+            <button class="btn-record" id="btn-record" title="Record">
+                <span id="record-icon">🎙️</span>
+            </button>
+
+            <button class="btn-action" id="btn-copy" disabled>
+                📋 <span data-i18n="transcribeCopy">Copy</span>
+            </button>
+            <button class="btn-action" id="btn-download" disabled>
+                📝 <span data-i18n="transcribeDownload">Download (.txt)</span>
+            </button>
+            <button class="btn-action" id="btn-download-audio" disabled title="Download audio recording">
+                🎧 <span data-i18n="transcribeDownloadAudio">Download Audio</span>
+            </button>
+            <button class="btn-action btn-action-primary" id="btn-save-cloud" disabled>
+                ☁️ <span data-i18n="transcribeSaveCloud">Lưu lên Cloud</span>
+            </button>
+            <button class="btn-action" id="btn-view-saved">
+                📂 <span data-i18n="transcribeViewSaved">Hồ sơ</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Saved Transcripts Modal -->
+    <div id="saved-modal" class="transcriber-modal hidden">
+        <div class="transcriber-modal-inner">
+            <div class="transcriber-modal-header">
+                <h3 data-i18n="transcribeSavedTitle">Hồ sơ Bài giảng</h3>
+                <button id="close-saved-modal" class="close-btn">&times;</button>
+            </div>
+            <div id="saved-list" class="transcriber-saved-list">
+                <p id="no-saved-msg" data-i18n="transcribeNoSaved">Chưa có bài giảng nào được lưu.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+
+    <!-- Scripts (ES Modules) -->
+    <script type="module">
+        import '../js/core/firebase-config.js';
+        import { initAuth } from '../js/core/auth.js';
+        import { initLanguageToggle } from '../js/core/i18n.js';
+        import { initGlobalSidebar } from '../js/global-sidebar.js';
+        import '../js/transcriber.js';
+
+        initAuth();
+        initLanguageToggle();
+        initGlobalSidebar();
+    </script>
+</body>
+
+</html>
